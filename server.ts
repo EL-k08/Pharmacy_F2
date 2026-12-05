@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
+import cors from 'cors'; // <--- اضافه شد
 import { TAFT_DRUG_CATALOG } from './src/data/phase2Data';
 import { TAFT_PHARMACIES } from './src/data/taftData';
 import type { UserRole } from './src/types/pharmacy';
@@ -10,9 +11,32 @@ import type { UserRole } from './src/types/pharmacy';
 dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 3000; // Render از پورت خودش استفاده می‌کند
 
-// In-memory HMAC secret fallback so sessions stay server-verified without hardcoded literals
+// --- تنظیمات CORS ---
+const allowedOrigins = [
+  'https://el-k08.github.io', // آدرس دقیق سایت گیت‌هاب شما
+  'http://localhost:5173',    // برای تست لوکال
+  'http://localhost:3000',    // برای تست لوکال
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    
+    if (!origin) return callback(null, true);
+  
+    if (origin.startsWith('https://el-k08.github.io')) {
+      callback(null, true);
+    } else {
+      console.warn('CORS blocked for origin:', origin);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  credentials: true,
+}));
+
+// --- بقیه کدها (بدون تغییر) ---
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
 // Normalize Persian/Arabic digits to English ASCII digits for validation
