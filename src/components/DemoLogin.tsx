@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config';
 import React, { useState, useEffect } from 'react';
 import {
   ShieldCheck,
@@ -129,7 +130,7 @@ export const DemoLogin: React.FC<DemoLoginProps> = ({
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/auth/request-otp', {
+      const response = await fetch(${API_BASE_URL}/api/auth/request-otp, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -183,7 +184,7 @@ export const DemoLogin: React.FC<DemoLoginProps> = ({
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/auth/verify-otp', {
+      const response = await fetch(${API_BASE_URL}/api/auth/verify-otp, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
