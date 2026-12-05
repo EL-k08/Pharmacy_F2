@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './config'; 
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -219,7 +220,7 @@ export default function App() {
   // Switch active user/role via authenticated server endpoint
   const handleSwitchRole = async (role: UserRole, pharmacyId?: string) => {
     if (!authSession?.token) return;
-    const res = await fetch('/api/auth/switch-role', {
+    const res = await fetch(`${API_BASE_URL}/api/auth/switch-role`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
