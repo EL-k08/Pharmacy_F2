@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config';
 import React, { useState } from 'react';
 import {
   MessageSquareLock,
@@ -46,7 +47,7 @@ export const SecureMessagingPanel: React.FC<SecureMessagingPanelProps> = ({
     setWarningNotice(null);
     setIsSending(true);
     try {
-      const res = await fetch('/api/chat/sanitize', {
+      const res = await fetch(${API_BASE_URL}/api/chat/sanitize, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
