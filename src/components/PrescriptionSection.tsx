@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config';
 import React, { useState, useRef, useEffect } from 'react';
 import { 
   FileText, 
@@ -106,7 +107,7 @@ export const PrescriptionSection: React.FC<PrescriptionSectionProps> = ({
     setOcrResult(null);
 
     try {
-      const res = await fetch('/api/ocr-prescription', {
+      const res = await fetch(${API_BASE_URL}/api/ocr-prescription, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ imageBase64: base64Data, mimeType }),
@@ -204,7 +205,7 @@ export const PrescriptionSection: React.FC<PrescriptionSectionProps> = ({
 
     setIsValidatingSubmit(true);
     try {
-      const valRes = await fetch('/api/validate/prescription', {
+      const valRes = await fetch(${API_BASE_URL}/api/validate/prescription, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
