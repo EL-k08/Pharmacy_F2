@@ -21,17 +21,11 @@ const allowedOrigins = [
 ];
 
 app.use(cors({
-  origin: function (origin, callback) {
-    
-    if (!origin) return callback(null, true);
-  
-    if (origin.startsWith('https://el-k08.github.io')) {
-      callback(null, true);
-    } else {
-      console.warn('CORS blocked for origin:', origin);
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
+  origin: [
+    'https://el-k08.github.io',       // دامنه اصلی گیت‌هاب
+    'http://localhost:5173',          // برای تست لوکال
+    'http://localhost:3000',          // برای تست لوکال
+  ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   credentials: true,
 }));
