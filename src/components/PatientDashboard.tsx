@@ -81,7 +81,7 @@ export const PatientDashboard: React.FC<PatientDashboardProps> = ({
 
     setIsSaving(true);
     try {
-      const res = await fetch('${API_BASE_URL}/api/profile/update', {
+      const res = await fetch(`${API_BASE_URL}/api/profile/update`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
