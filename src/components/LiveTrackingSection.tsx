@@ -298,7 +298,7 @@ export const LiveTrackingSection: React.FC<LiveTrackingSectionProps> = ({
                 </h4>
                 <p className="text-xs sm:text-sm text-[#6e5564] dark:text-[#d8b4cc] leading-relaxed">
                   {isDelivered
-                    ? 'داروی شما با موفقیت در باجه اکسپرس تفت به بیمار تحویل داده شد و فرآیند نسخه به پایان رسید.'
+                    ? 'داروی شما با موفقیت در باجه اکسپرس تحویل داده شد و فرآیند نسخه به پایان رسید.'
                     : currentStepData.desc}
                 </p>
               </div>
